@@ -1,14 +1,3 @@
-// store.ts
-// Homework - Online Store System
-// ------------------------------------
-// Instructions:
-// - Add a type for every function parameter.
-// - Add an explicit return type for every function (even if it is void).
-// - Make sure the code compiles without TypeScript errors.
-
-// ------------------------------------
-// Interfaces
-// ------------------------------------
 
 interface Product {
   id: number;
@@ -23,9 +12,6 @@ interface Store {
   products: Product[];
 }
 
-// ------------------------------------
-// Store data (5 products)
-// ------------------------------------
 
 const store: Store = {
   storeName: "My Online Store",
@@ -68,56 +54,52 @@ const store: Store = {
   ],
 };
 
-// ------------------------------------
-// Shopping cart: array of product IDs
-// ------------------------------------
+
 
 const cart: number[] = [1, 3, 5];
 
-// ------------------------------------
-// Functions to implement
-// ------------------------------------
+
 
 function getAvailableProducts(
-  store: Store /* : add type here */
-): Product[] /* : add return types */ {
+  store: Store
+): Product[] {
 
   return store.products.filter((product) => product.inStock);
 }
 
 function getProductsInPriceRange(
-  store: Store /* : add type here */,
-  minPrice: number /* : add type here */,
-  maxPrice: number /* : add type here */
-): Product[] /* : add return types */ {
+  store: Store,
+  minPrice: number,
+  maxPrice: number
+): Product[] {
   return store.products.filter((product) => product.price <= maxPrice && product.price >= minPrice)
 }
 
 function getProductsByTag(
-  store: Store /* : add type here */,
-  tag: string /* : add type here */
-): Product[] /* : add return types */ {
+  store: Store,
+  tag: string
+): Product[] {
   return store.products.filter((product) => product.tags.includes(tag))
 }
 
 function getAvailableProductsByTag(
-   store: Store /* : add type here */,
-  tag: string /* : add type here */
-): Product[] /* : add return types */ {
+   store: Store,
+  tag: string
+): Product[] {
   return store.products.filter((product) => product.inStock && product.tags.includes(tag))
 }
 
 function getCartProducts(
-  store: Store /* : add type here */,
-  cart: number[] /* : add type here */
-): Product[] /* : add return types */ {
+  store: Store,
+  cart: number[]
+): Product[] {
   return store.products.filter((product) => cart.includes(product.id))
 }
 
 function getCartTotalInStock(
-  store: Store /* : add type here */,
-  cart: number[] /* : add type here */
-): number /* : add return types */ {
+  store: Store,
+  cart: number[]
+): number {
   return store.products.filter((product) => cart.includes(product.id) && product.inStock)
   .reduce((total, product) => total += product.price, 0);
 }
