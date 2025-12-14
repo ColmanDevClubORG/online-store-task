@@ -79,43 +79,73 @@ const cart = [1, 3, 5];
 // ------------------------------------
 
 function getAvailableProducts(
-  store /* : add type here */
-) /* : add return types */ {
-  return [];
+  store: Store
+): Product[] {
+  const inStockProducts: Product[] = store.products.filter(product => { return product.inStock });
+  return inStockProducts;
 }
 
 function getProductsInPriceRange(
-  store /* : add type here */,
-  minPrice /* : add type here */,
-  maxPrice /* : add type here */
-) /* : add return types */ {
-  return [];
-}
+  store: Store,
+  minPrice: number,
+  maxPrice: number
+): Product[] {
+  const productsInPriceRange: Product[] = store.products.filter(product => {
+    const isAboveMin = product.price >= minPrice;
+    const isBelowMax = product.price <= maxPrice;
+
+    return isAboveMin && isBelowMax
+  });
+
+  return productsInPriceRange;
+};
 
 function getProductsByTag(
-  store /* : add type here */,
-  tag /* : add type here */
-) /* : add return types */ {
-  return [];
-}
+  store: Store,
+  tag: string
+): Product[] {
+  const productsByTag: Product[] = store.products.filter(product => {
+    return product.tags.includes(tag)
+  });
+
+  return productsByTag;
+};
 
 function getAvailableProductsByTag(
-  store /* : add type here */,
-  tag /* : add type here */
-) /* : add return types */ {
-  return [];
+  store: Store,
+  tag: string
+): Product[] {
+  const availableProductsByTag: Product[] = store.products.filter(product => {
+    const isMatchingTag = product.tags.includes(tag);
+
+    return isMatchingTag && product.inStock
+  });
+
+  return availableProductsByTag;
 }
 
 function getCartProducts(
-  store /* : add type here */,
-  cart /* : add type here */
-) /* : add return types */ {
-  return [];
-}
+  store: Store,
+  cart: number[]
+): Product[]  {
+  const productsInCart: Product[] = store.products.filter(product => {
+    const isInCart = cart.includes(product.id);
+
+    return isInCart
+  });
+
+  return productsInCart;
+};
 
 function getCartTotalInStock(
-  store /* : add type here */,
-  cart /* : add type here */
-) /* : add return types */ {
-  return 0;
-}
+  store: Store,
+  cart: number[]
+): number {
+  const productsInCartInStock: Product[] = store.products.filter(product => {
+    const isInCart = cart.includes(product.id);
+
+    return isInCart && product.inStock
+  });
+
+  return productsInCartInStock.length;
+};
