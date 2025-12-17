@@ -79,43 +79,53 @@ const cart = [1, 3, 5];
 // ------------------------------------
 
 function getAvailableProducts(
-  store /* : add type here */
-) /* : add return types */ {
-  return [];
+  store: Store
+): Product[] {
+  return store.products.filter((product: Product): boolean => product.inStock);
 }
 
 function getProductsInPriceRange(
-  store /* : add type here */,
-  minPrice /* : add type here */,
-  maxPrice /* : add type here */
-) /* : add return types */ {
-  return [];
+  store: Store,
+  minPrice: number,
+  maxPrice: number
+): Product[] {
+  return store.products.filter((product: Product): boolean =>
+    product.price >= minPrice && product.price <= maxPrice
+  );
 }
 
 function getProductsByTag(
-  store /* : add type here */,
-  tag /* : add type here */
-) /* : add return types */ {
-  return [];
+  store: Store,
+  tag: string
+): Product[] {
+  return store.products.filter((product: Product): boolean =>
+    product.tags.includes(tag)
+  );
 }
 
 function getAvailableProductsByTag(
-  store /* : add type here */,
-  tag /* : add type here */
-) /* : add return types */ {
-  return [];
+  store: Store,
+  tag: string
+): Product[] {
+  return store.products.filter((product: Product): boolean => product.inStock && product.tags.includes(tag));
 }
 
 function getCartProducts(
-  store /* : add type here */,
-  cart /* : add type here */
-) /* : add return types */ {
-  return [];
+  store: Store,
+  cart: number[]
+): Product[] {
+  return store.products.filter((product: Product): boolean =>
+    cart.includes(product.id)
+  );
 }
 
 function getCartTotalInStock(
-  store /* : add type here */,
-  cart /* : add type here */
-) /* : add return types */ {
-  return 0;
+  store: Store,
+  cart: number[]
+): number {
+  return store.products
+    .filter((product: Product): boolean =>
+      cart.includes(product.id) && product.inStock
+    )
+    .reduce((total: number, product: Product): number => total + product.price, 0);
 }
